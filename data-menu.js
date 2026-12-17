@@ -40,7 +40,7 @@ const DAFTAR_MENU = [
     nama: "Ayam Goreng / Bakar",
     deskripsi: "Ayam bumbu gurih disajikan dengan sambal dan lalapan segar.",
     harga: 18000,
-    gambar: "images/ayam.webp",
+    gambar: "images/ayam.jpeg",
     tersedia: true,
     terlaris: true,
     varian: ["Goreng", "Bakar", "Paha / Dada"]
