@@ -7,7 +7,7 @@
 const INFO_WARUNG = {
   nama: "Pecel Lele 3 Putra",
   slogan: "Aneka Goreng, Bakar, Sop & Soto — Menerima Pesanan",
-  jamBuka: "17.00 – 00.00 WIB",
+  jamBuka: "11.00 – 22.00 WIB",
   areaSingkat: "Labuhan Ratu, Kedaton",
   alamat: "Jl. Dakwah No.8, Labuhan Ratu, Kec. Kedaton, Kota Bandar Lampung",
   caraPesan: "Pilih menu di bawah, lalu sampaikan pesanan langsung kepada penjual.",
