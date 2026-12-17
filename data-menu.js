@@ -6,247 +6,122 @@
 // 1. INFORMASI DASAR WARUNG
 const INFO_WARUNG = {
   nama: "Pecel Lele 3 Putra",
-  slogan: "Aneka Goreng, Bakar, Sop & Soto — Menerima Pesanan",
-  jamBuka: "11.00 – 22.00 WIB",
+  slogan: "Pecel Ayam, Pecel Lele, Mie & Aneka Minuman",
+  jamBuka: "17.00 – 00.00 WIB",
   areaSingkat: "Labuhan Ratu, Kedaton",
   alamat: "Jl. Dakwah No.8, Labuhan Ratu, Kec. Kedaton, Kota Bandar Lampung",
-  caraPesan: "Pilih menu di bawah, lalu sampaikan pesanan langsung kepada penjual.",
-  kontakPesanan: "", // Opsional: isi nomor HP jika ingin ditampilkan di footer untuk pesanan acara
+  caraPesan: "Silakan pilih menu di bawah, lalu sampaikan pesanan langsung kepada penjual.",
+  kontakPesanan: "0821 7634 4537",
   linkGoogleMaps: "https://www.google.com/maps/search/?api=1&query=Pecel+Lele+3+Putra+Jl.+Dakwah+No.8+Labuhan+Ratu+Kedaton+Bandar+Lampung",
   metodeBayar: ["Tunai", "QRIS"]
 };
 
 // 2. DAFTAR KATEGORI MENU
 const KATEGORI_MENU = [
-  { id: "lauk-utama", nama: "Lauk Goreng / Bakar" },
-  { id: "sop-soto", nama: "Sop & Soto" },
-  { id: "pelengkap", nama: "Pelengkap & Sayur" },
-  { id: "nasi-minuman", nama: "Nasi & Minuman" }
+  { id: "makanan", nama: "Makanan" },
+  { id: "minuman", nama: "Minuman" }
 ];
 
 // 3. DAFTAR MENU & HARGA
 // Panduan cepat:
 // - tersedia : ubah ke false jika menu sedang habis hari ini (otomatis diberi tanda "Habis")
 // - terlaris : ubah ke true untuk menampilkan label "Favorit"
-// - harga    : tulis angka tanpa titik/Rp (contoh: 15000 -> Rp 15.000)
-// - varian   : bisa berupa teks biasa ["Goreng", "Bakar"] jika harganya sama,
-//              ATAU [{ nama: "Goreng", harga: 15000 }, { nama: "Bakar", harga: 17000 }] jika harganya berbeda.
+// - harga    : tulis angka tanpa titik/Rp (contoh: 18000 -> Rp 18.000)
+// - gambar   : sesuaikan nama & ekstensi file (.jpg / .png / .webp) dengan isi folder images/
 
 const DAFTAR_MENU = [
-  // --- KATEGORI: LAUK GORENG / BAKAR ---
+  // --- KATEGORI: MAKANAN ---
   {
-    id: "lauk-ayam",
-    kategori: "lauk-utama",
-    nama: "Ayam Goreng / Bakar",
-    deskripsi: "Ayam bumbu gurih disajikan dengan sambal dan lalapan segar.",
+    id: "mkn-pecel-ayam",
+    kategori: "makanan",
+    nama: "Pecel Ayam",
+    deskripsi: "Ayam bumbu gurih disajikan dengan nasi, sambal, dan lalapan segar.",
+    harga: 21000,
+    gambar: "images/ayam.jpg",
+    tersedia: true,
+    terlaris: true,
+    varian: ["Goreng", "Bakar"]
+  },
+  {
+    id: "mkn-pecel-lele",
+    kategori: "makanan",
+    nama: "Pecel Lele",
+    deskripsi: "Lele segar digoreng garing atau dibakar, lengkap dengan nasi, sambal, dan lalapan.",
     harga: 18000,
-    gambar: "images/ayam.jpeg",
-    tersedia: true,
-    terlaris: true,
-    varian: ["Goreng", "Bakar", "Paha / Dada"]
-  },
-  {
-    id: "lauk-bebek",
-    kategori: "lauk-utama",
-    nama: "Bebek Goreng / Bakar",
-    deskripsi: "Bebek empuk berbumbu meresap, lengkap dengan sambal dan lalapan.",
-    harga: 28000,
-    gambar: "images/bebek.webp",
+    gambar: "images/lele.jpg",
     tersedia: true,
     terlaris: true,
     varian: ["Goreng", "Bakar"]
   },
   {
-    id: "lauk-lele",
-    kategori: "lauk-utama",
-    nama: "Lele Goreng / Bakar",
-    deskripsi: "Lele segar digoreng garing atau dibakar bumbu kecap, lengkap sambal & lalapan.",
-    harga: 15000,
-    gambar: "images/lele.webp",
-    tersedia: true,
-    terlaris: true,
-    varian: ["Goreng", "Bakar"]
-  },
-  {
-    id: "lauk-ikan-mas",
-    kategori: "lauk-utama",
-    nama: "Ikan Mas Goreng / Bakar",
-    deskripsi: "Ikan mas segar dengan pilihan goreng kering atau bakar, lengkap sambal & lalapan.",
-    harga: 22000,
-    gambar: "images/ikan-mas.webp",
-    tersedia: true,
-    terlaris: false,
-    varian: ["Goreng", "Bakar"]
-  },
-  {
-    id: "lauk-nila",
-    kategori: "lauk-utama",
-    nama: "Nila Goreng / Bakar",
-    deskripsi: "Ikan nila segar goreng garing atau bakar gurih, lengkap sambal & lalapan.",
-    harga: 22000,
-    gambar: "images/nila.webp",
-    tersedia: true,
-    terlaris: false,
-    varian: ["Goreng", "Bakar"]
-  },
-  {
-    id: "lauk-bawal",
-    kategori: "lauk-utama",
-    nama: "Bawal Goreng / Bakar",
-    deskripsi: "Ikan bawal berdaging lembut, disajikan dengan sambal dan lalapan segar.",
-    harga: 23000,
-    gambar: "images/bawal.webp",
-    tersedia: true,
-    terlaris: false,
-    varian: ["Goreng", "Bakar"]
-  },
-  {
-    id: "lauk-burung-dara",
-    kategori: "lauk-utama",
-    nama: "Burung Dara Goreng / Bakar",
-    deskripsi: "Burung dara empuk bumbu rempah pilihan, lengkap dengan sambal & lalapan.",
-    harga: 25000,
-    gambar: "images/burung-dara.webp",
-    tersedia: true,
-    terlaris: false,
-    varian: ["Goreng", "Bakar"]
-  },
-
-  // --- KATEGORI: SOP & SOTO ---
-  {
-    id: "kuah-sop-iga",
-    kategori: "sop-soto",
-    nama: "Sop Iga",
-    deskripsi: "Iga sapi empuk dengan kuah kaldu hangat gurih dan taburan bawang goreng.",
-    harga: 30000,
-    gambar: "images/sop-iga.webp",
-    tersedia: true,
-    terlaris: true,
-    varian: []
-  },
-  {
-    id: "kuah-sop-buntut",
-    kategori: "sop-soto",
-    nama: "Sop Buntut",
-    deskripsi: "Potongan buntut sapi lembut dalam kuah sop rempah segar.",
-    harga: 35000,
-    gambar: "images/sop-buntut.webp",
-    tersedia: true,
-    terlaris: false,
-    varian: []
-  },
-  {
-    id: "kuah-soto-ayam",
-    kategori: "sop-soto",
-    nama: "Soto Ayam",
-    deskripsi: "Soto ayam kuah gurih dengan suwiran ayam, soun, dan jeruk nipis.",
-    harga: 16000,
-    gambar: "images/soto-ayam.webp",
-    tersedia: true,
-    terlaris: false,
-    varian: []
-  },
-  {
-    id: "kuah-soto-babat",
-    kategori: "sop-soto",
-    nama: "Soto Babat",
-    deskripsi: "Soto hangat dengan isian babat sapi empuk berbumbu rempah.",
-    harga: 20000,
-    gambar: "images/soto-babat.webp",
-    tersedia: true,
-    terlaris: false,
-    varian: []
-  },
-  {
-    id: "kuah-soto-daging",
-    kategori: "sop-soto",
-    nama: "Soto Daging",
-    deskripsi: "Soto daging sapi empuk dengan kuah kaldu gurih dan pelengkap sambal.",
-    harga: 22000,
-    gambar: "images/soto-daging.webp",
-    tersedia: true,
-    terlaris: false,
-    varian: []
-  },
-
-  // --- KATEGORI: PELENGKAP & SAYUR ---
-  {
-    id: "plg-ati-ampela",
-    kategori: "pelengkap",
-    nama: "Ati Ampela",
-    deskripsi: "Ati ampela ungkep bumbu kuning, tersedia goreng atau bakar.",
-    harga: 6000,
-    gambar: "images/ati-ampela.webp",
-    tersedia: true,
-    terlaris: false,
-    varian: ["Goreng", "Bakar"]
-  },
-  {
-    id: "plg-tempe-tahu",
-    kategori: "pelengkap",
-    nama: "Tempe / Tahu",
-    deskripsi: "Potongan tempe atau tahu goreng bumbu gurih.",
-    harga: 3000,
-    gambar: "images/tempe-tahu.webp",
-    tersedia: true,
-    terlaris: false,
-    varian: ["Tempe", "Tahu"]
-  },
-  {
-    id: "plg-terong-pete",
-    kategori: "pelengkap",
-    nama: "Terong / Pete",
-    deskripsi: "Pilihan terong goreng lembut atau pete goreng/bakar pelengkap sambal.",
-    harga: 8000,
-    gambar: "images/terong-pete.webp",
-    tersedia: true,
-    terlaris: false,
-    varian: ["Terong Goreng", "Pete Goreng", "Pete Bakar"]
-  },
-  {
-    id: "plg-cah-kangkung",
-    kategori: "pelengkap",
-    nama: "Cah Kangkung",
-    deskripsi: "Tumis kangkung segar bumbu bawang putih dan saus tiram.",
+    id: "mkn-mie",
+    kategori: "makanan",
+    nama: "Mie Goreng / Rebus",
+    deskripsi: "Mie instan hangat dimasak sesuai selera, pilihan goreng atau kuah rebus.",
     harga: 10000,
-    gambar: "images/cah-kangkung.webp",
-    tersedia: true,
-    terlaris: true,
-    varian: ["Original", "Pedas"]
-  },
-
-  // --- KATEGORI: NASI & MINUMAN ---
-  {
-    id: "tmb-nasi-putih",
-    kategori: "nasi-minuman",
-    nama: "Nasi Putih / Uduk",
-    deskripsi: "1 porsi nasi hangat.",
-    harga: 5000,
-    gambar: "images/nasi-putih.webp",
+    gambar: "images/mie.jpg",
     tersedia: true,
     terlaris: false,
-    varian: ["Nasi Putih", "Nasi Uduk"]
+    varian: ["Goreng", "Rebus"]
+  },
+
+  // --- KATEGORI: MINUMAN ---
+  {
+    id: "mnm-kopi",
+    kategori: "minuman",
+    nama: "Kopi Hitam / Kopi Susu",
+    deskripsi: "Pilihan kopi hitam seduh hangat atau kopi susu manis.",
+    harga: 5000,
+    gambar: "images/kopi.jpg",
+    tersedia: true,
+    terlaris: false,
+    varian: [
+      { nama: "Kopi Hitam", harga: 5000 },
+      { nama: "Kopi Susu", harga: 6000 }
+    ]
   },
   {
     id: "mnm-teh",
-    kategori: "nasi-minuman",
-    nama: "Teh Manis",
-    deskripsi: "Pilihan es teh manis segar atau teh manis hangat.",
+    kategori: "minuman",
+    nama: "Teh Panas / Dingin",
+    deskripsi: "Teh manis segar dengan pilihan disajikan panas atau dingin.",
     harga: 5000,
-    gambar: "images/es-teh.webp",
+    gambar: "images/es-teh.jpg",
     tersedia: true,
-    terlaris: false,
-    varian: ["Es", "Hangat"]
+    terlaris: true,
+    varian: ["Panas", "Dingin"]
   },
   {
-    id: "mnm-jeruk",
-    kategori: "nasi-minuman",
-    nama: "Jeruk Peras",
-    deskripsi: "Perasan jeruk murni segar.",
-    harga: 7000,
-    gambar: "images/es-jeruk.webp",
+    id: "mnm-nutrisari",
+    kategori: "minuman",
+    nama: "Nutrisari",
+    deskripsi: "Minuman segar rasa buah Nutrisari.",
+    harga: 6000,
+    gambar: "images/nutrisari.jpg",
     tersedia: true,
     terlaris: false,
-    varian: ["Es", "Hangat"]
+    varian: ["Dingin", "Panas"]
+  },
+  {
+    id: "mnm-extrajoss-susu",
+    kategori: "minuman",
+    nama: "Extra Joss Susu",
+    deskripsi: "Perpaduan segar Extra Joss dengan susu kental manis dingin.",
+    harga: 6000,
+    gambar: "images/extrajoss-susu.jpg",
+    tersedia: true,
+    terlaris: false,
+    varian: []
+  },
+  {
+    id: "mnm-jeruk-peras",
+    kategori: "minuman",
+    nama: "Jeruk Peras",
+    deskripsi: "Perasan jeruk murni segar, tersedia pilihan dingin atau hangat.",
+    harga: 7000,
+    gambar: "images/es-jeruk.jpg",
+    tersedia: true,
+    terlaris: false,
+    varian: ["Dingin", "Hangat"]
   }
 ];
